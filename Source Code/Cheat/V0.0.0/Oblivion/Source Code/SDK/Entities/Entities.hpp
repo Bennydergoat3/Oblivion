@@ -48,6 +48,14 @@ struct FrameEntity {
     int32_t ping = 0;
     int32_t ammo = 0;
     int32_t reserve = 0;
+
+    mutable bool  boxCached = false;
+    mutable bool  boxValid = false;
+    mutable float boxL = 0.0f;
+    mutable float boxT = 0.0f;
+    mutable float boxR = 0.0f;
+    mutable float boxB = 0.0f;
+    mutable float boxCx = 0.0f;
 };
 
 struct FrameSnapshot {
@@ -58,6 +66,9 @@ struct FrameSnapshot {
     Vector3 localVelocity{};
     uint8_t localTeam = 0;
     uint32_t localIndex = 0xFFFFFFFFu;
+    uintptr_t localPawn = 0;
+    char localWeaponName[64] = {};
+    int32_t localDefIndex = 0;
     double publishTime = 0.0;
     double buildDuration = 0.0;
 };

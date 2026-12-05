@@ -126,11 +126,12 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;JM_XORSTR_DISABLE_AVX_INTRINSICS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>$(ProjectDir)Source Code\External\Xorstr;$(ProjectDir)Source Code\External\ImGUI;$(ProjectDir);$(ProjectDir)Source Code\External;$(ProjectDir)Source Code\External\Image;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -142,27 +143,27 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Source Code\Core\Features\Combat\Aimbot\Aimbot.hpp" />
+    <ClInclude Include="Source Code\Core\Features\Miscellaneous\Keybinds\Keybinds.hpp" />
     <ClInclude Include="Source Code\Core\Features\Visuals\Player\ESP\Box\Box.hpp" />
     <ClInclude Include="Source Code\Core\Features\Visuals\Player\ESP\Distance\Distance.hpp" />
     <ClInclude Include="Source Code\Core\Features\Visuals\Player\ESP\Flags\Flags.hpp" />
     <ClInclude Include="Source Code\Core\Features\Visuals\Player\ESP\Headcircle\Headcircle.hpp" />
     <ClInclude Include="Source Code\Core\Features\Visuals\Player\ESP\Healthbar\Healthbar.hpp" />
     <ClInclude Include="Source Code\Core\Features\Visuals\Player\ESP\Nametag\Nametag.hpp" />
+    <ClInclude Include="Source Code\Core\Features\Visuals\Player\ESP\Offscreen\Offscreen.hpp" />
     <ClInclude Include="Source Code\Core\Features\Visuals\Player\ESP\Skeleton\Skeleton.hpp" />
     <ClInclude Include="Source Code\Core\Features\Visuals\Player\ESP\Snapline\Snapline.hpp" />
     <ClInclude Include="Source Code\Core\Features\Visuals\Player\ESP\Viewdirection\Viewdirection.hpp" />
     <ClInclude Include="Source Code\Core\Features\Visuals\Player\ESP\Weapon\Weapon.hpp" />
+    <ClInclude Include="Source Code\Core\GUI\Animations\Animations.hpp" />
+    <ClInclude Include="Source Code\Core\GUI\Framework\Framework.hpp" />
+    <ClInclude Include="Source Code\Core\GUI\GUI.hpp" />
+    <ClInclude Include="Source Code\Core\GUI\Widgets\Widgets.hpp" />
     <ClInclude Include="Source Code\Core\Memory\Memory.hpp" />
     <ClInclude Include="Source Code\Core\Overlay\Overlay.hpp" />
     <ClInclude Include="Source Code\Core\Protection\Protection.hpp" />
     <ClInclude Include="Source Code\Core\Render\Render.hpp" />
-    <ClCompile Include="Source Code\Core\Features\Combat\Aimbot\Aimbot.cpp" />
-    <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Offscreen\Offscreen.cpp" />
-    <ClCompile Include="Source Code\Core\GUI\Animations\Animations.cpp" />
-    <ClCompile Include="Source Code\Core\GUI\Framework\Framework.cpp" />
-    <ClCompile Include="Source Code\Core\GUI\GUI.cpp" />
-    <ClCompile Include="Source Code\Core\GUI\Widgets\Widgets.cpp" />
-    <ClCompile Include="Source Code\Utilities\Logging\Logging.cpp" />
     <ClInclude Include="Source Code\External\Image\stb_image.h" />
     <ClInclude Include="Source Code\External\ImGUI\imconfig.h" />
     <ClInclude Include="Source Code\External\ImGUI\imgui.h" />
@@ -201,20 +202,28 @@
     <ClInclude Include="Source Code\SDK\Schemas\worldrenderer_dll.hpp" />
     <ClInclude Include="Source Code\SDK\Types\Types.hpp" />
     <ClInclude Include="Source Code\Utilities\Config\Config.hpp" />
+    <ClInclude Include="Source Code\Utilities\Logging\Logging.hpp" />
     <ClInclude Include="Source Code\Utilities\Maths\Maths.hpp" />
     <ClInclude Include="Source Code\Utilities\Vectors\Vectors.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Source Code\Core\Features\Combat\Aimbot\Aimbot.cpp" />
+    <ClCompile Include="Source Code\Core\Features\Miscellaneous\Keybinds\Keybinds.cpp" />
     <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Box\Box.cpp" />
     <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Distance\Distance.cpp" />
     <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Flags\Flags.cpp" />
     <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Headcircle\Headcircle.cpp" />
     <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Healthbar\Healthbar.cpp" />
     <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Nametag\Nametag.cpp" />
+    <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Offscreen\Offscreen.cpp" />
     <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Skeleton\Skeleton.cpp" />
     <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Snapline\Snapline.cpp" />
     <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Viewdirection\Viewdirection.cpp" />
     <ClCompile Include="Source Code\Core\Features\Visuals\Player\ESP\Weapon\Weapon.cpp" />
+    <ClCompile Include="Source Code\Core\GUI\Animations\Animations.cpp" />
+    <ClCompile Include="Source Code\Core\GUI\Framework\Framework.cpp" />
+    <ClCompile Include="Source Code\Core\GUI\GUI.cpp" />
+    <ClCompile Include="Source Code\Core\GUI\Widgets\Widgets.cpp" />
     <ClCompile Include="Source Code\Core\Main\Main.cpp" />
     <ClCompile Include="Source Code\Core\Memory\Memory.cpp" />
     <ClCompile Include="Source Code\Core\Overlay\Overlay.cpp" />
@@ -228,6 +237,7 @@
     <ClCompile Include="Source Code\External\ImGUI\imgui_widgets.cpp" />
     <ClCompile Include="Source Code\SDK\Entities\Entities.cpp" />
     <ClCompile Include="Source Code\Utilities\Config\Config.cpp" />
+    <ClCompile Include="Source Code\Utilities\Logging\Logging.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

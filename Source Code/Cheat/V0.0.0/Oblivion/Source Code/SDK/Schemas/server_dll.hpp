@@ -1,5 +1,5 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2026-11-03 14:49:46.074211600 UTC
+// 2026-11-12 15:46:41.885610100 UTC
 
 #pragma once
 
@@ -11455,7 +11455,7 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t m_cursorIDToEventID = 0x8; // CUtlHashtable<PulseCursorID_t,int32>
             }
             // Parent: CPointEntity
-            // Field count: 15
+            // Field count: 16
             namespace CMapInfo {
                 constexpr std::ptrdiff_t m_iBuyingStatus = 0x4A8; // int32
                 constexpr std::ptrdiff_t m_flBombRadius = 0x4AC; // float32
@@ -11472,6 +11472,7 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t m_flEnvPuddleRippleDirection = 0x4CC; // float32
                 constexpr std::ptrdiff_t m_flEnvWetnessCoverage = 0x4D0; // float32
                 constexpr std::ptrdiff_t m_flEnvWetnessDryingAmount = 0x4D4; // float32
+                constexpr std::ptrdiff_t m_bFrostEnabled = 0x4D8; // bool
             }
             // Parent: CBaseEntity
             // Field count: 16
@@ -13662,7 +13663,7 @@ namespace cs2_dumper {
             namespace CVectorExponentialMovingAverage {
             }
             // Parent: None
-            // Field count: 11
+            // Field count: 12
             //
             // Metadata:
             // MGetKV3ClassDefaults
@@ -13678,6 +13679,7 @@ namespace cs2_dumper {
                 constexpr std::ptrdiff_t m_flHandIKBlendInTimeSeconds = 0x28; // float32
                 constexpr std::ptrdiff_t m_flActionBlendTimeSeconds = 0x2C; // float32
                 constexpr std::ptrdiff_t m_flPlantingBlendTimeSeconds = 0x30; // float32
+                constexpr std::ptrdiff_t m_flTransitionBlendTimeSeconds = 0x34; // float32
             }
             // Parent: None
             // Field count: 4
